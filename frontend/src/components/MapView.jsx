@@ -21,10 +21,9 @@ export default function MapView({ plan, selectedId, onSelect, heatmap, hour, met
 
   useEffect(() => {
     const instance = L.map(element.current, { preferCanvas: true }).setView([39.5, -96], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap contributors &copy; CARTO | Weather: Open-Meteo",
-      subdomains: "abcd",
-      maxZoom: 19,
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors | Weather: Open-Meteo",
+      maxZoom: 18,
     }).addTo(instance);
     routeLayer.current = L.layerGroup().addTo(instance);
     map.current = instance;

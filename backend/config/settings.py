@@ -47,3 +47,4 @@ NOMINATIM_URL = os.getenv("NOMINATIM_URL", "https://nominatim.openstreetmap.org"
 PHOTON_URL = os.getenv("PHOTON_URL", "https://photon.komoot.io")
 OPEN_METEO_URL = os.getenv("OPEN_METEO_URL", "https://api.open-meteo.com/v1/forecast")
 USER_AGENT = os.getenv("USER_AGENT", "weather-aware-truck-routing/1.0")
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
