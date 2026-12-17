@@ -11,7 +11,7 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
-RUN useradd --no-create-home app
+RUN useradd --create-home app
 USER app
 # One worker keeps the in-memory forecast cache shared; threads handle concurrency.
 CMD ["sh", "-c", "gunicorn config.wsgi --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 8 --timeout 120"]
